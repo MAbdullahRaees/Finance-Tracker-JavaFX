@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.ProfileController"
+            prefWidth="1100" prefHeight="700"
+            styleClass="main-layout">
+
+    <top>
+        <HBox styleClass="top-nav" alignment="CENTER_LEFT" spacing="20">
+            <Label text="💰 Finance Tracker" styleClass="nav-logo"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblWelcome" styleClass="nav-welcome"/>
+            <Button text="Dashboard" styleClass="nav-btn"        onAction="#showDashboard"/>
+            <Button text="Income"    styleClass="nav-btn"        onAction="#showIncome"/>
+            <Button text="Expenses"  styleClass="nav-btn"        onAction="#showExpenses"/>
+            <Button text="Budget"    styleClass="nav-btn"        onAction="#showBudget"/>
+            <Button text="Reports"   styleClass="nav-btn"        onAction="#showReports"/>
+            <Button text="Profile"   styleClass="nav-btn-active" onAction="#showProfile"/>
+            <Button text="Logout"    styleClass="nav-btn-danger" onAction="#handleLogout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="32" style="-fx-padding: 32;">
+
+            <!-- LEFT: Avatar / Picture -->
+            <VBox alignment="CENTER" spacing="16" prefWidth="260">
+                <ImageView fx:id="imgAvatar" fitWidth="150" fitHeight="150"
+                           preserveRatio="true" styleClass="avatar"/>
+                <Button text="Upload Picture" styleClass="btn-secondary"
+                        onAction="#handleUploadPicture"/>
+                <Label fx:id="lblUserId" styleClass="field-label"/>
+            </VBox>
+
+            <!-- RIGHT: Forms -->
+            <VBox spacing="24" HBox.hgrow="ALWAYS">
+
+                <!-- Profile Info -->
+                <VBox styleClass="form-card" spacing="14">
+                    <Label text="Profile Information" styleClass="form-title"/>
+
+                    <HBox spacing="16">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Full Name" styleClass="field-label"/>
+                            <TextField fx:id="tfFullName" styleClass="form-field"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Username" styleClass="field-label"/>
+                            <TextField fx:id="tfUsername" editable="false"
+                                       styleClass="form-field field-readonly"/>
+                        </VBox>
+                    </HBox>
+
+                    <HBox spacing="16">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Email" styleClass="field-label"/>
+                            <TextField fx:id="tfEmail" styleClass="form-field"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Phone" styleClass="field-label"/>
+                            <TextField fx:id="tfPhone" styleClass="form-field"/>
+                        </VBox>
+                    </HBox>
+
+                    <HBox spacing="16" alignment="CENTER_LEFT">
+                        <VBox spacing="6">
+                            <Label text="Currency" styleClass="field-label"/>
+                            <ComboBox fx:id="cbCurrency" prefWidth="120" styleClass="form-field"/>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Update Profile" styleClass="btn-primary"
+                                onAction="#handleUpdateProfile"/>
+                    </HBox>
+
+                    <Label fx:id="lblProfileMsg" styleClass="success-label"
+                           managed="false" visible="false"/>
+                </VBox>
+
+                <!-- Change Password -->
+                <VBox styleClass="form-card" spacing="14">
+                    <Label text="Change Password" styleClass="form-title"/>
+
+                    <HBox spacing="16">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Current Password" styleClass="field-label"/>
+                            <PasswordField fx:id="pfCurrent" styleClass="form-field"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="New Password" styleClass="field-label"/>
+                            <PasswordField fx:id="pfNew" styleClass="form-field"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Confirm New" styleClass="field-label"/>
+                            <PasswordField fx:id="pfConfirm" styleClass="form-field"/>
+                        </VBox>
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT">
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Change Password" styleClass="btn-primary"
+                                onAction="#handleChangePassword"/>
+                    </HBox>
+
+                    <Label fx:id="lblPwdMsg" styleClass="error-label"
+                           managed="false" visible="false" wrapText="true"/>
+                </VBox>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

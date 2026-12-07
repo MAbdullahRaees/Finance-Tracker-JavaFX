@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.DashboardController"
+            prefWidth="1100" prefHeight="700"
+            styleClass="main-layout">
+
+    <!-- ═══ TOP NAV BAR ══════════════════════════════════════════════ -->
+    <top>
+        <HBox styleClass="top-nav" alignment="CENTER_LEFT" spacing="20">
+            <Label text="💰 Finance Tracker" styleClass="nav-logo"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblWelcome" styleClass="nav-welcome"/>
+            <Button text="Dashboard"  styleClass="nav-btn-active"  onAction="#showDashboard"/>
+            <Button text="Income"     styleClass="nav-btn"         onAction="#showIncome"/>
+            <Button text="Expenses"   styleClass="nav-btn"         onAction="#showExpenses"/>
+            <Button text="Budget"     styleClass="nav-btn"         onAction="#showBudget"/>
+            <Button text="Reports"    styleClass="nav-btn"         onAction="#showReports"/>
+            <Button text="Profile"    styleClass="nav-btn"         onAction="#showProfile"/>
+            <Button text="Logout"     styleClass="nav-btn-danger"  onAction="#handleLogout"/>
+        </HBox>
+    </top>
+
+    <!-- ═══ CONTENT AREA ════════════════════════════════════════════ -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="scroll-transparent">
+            <VBox spacing="24" style="-fx-padding: 24;">
+
+                <!-- Summary Cards Row -->
+                <HBox spacing="20">
+                    <!-- Balance Card -->
+                    <VBox styleClass="summary-card card-blue" HBox.hgrow="ALWAYS">
+                        <Label text="Current Balance" styleClass="card-label"/>
+                        <Label fx:id="lblBalance" text="0.00" styleClass="card-amount"/>
+                        <Label text="Net (Income − Expense)" styleClass="card-sub"/>
+                    </VBox>
+                    <!-- Income Card -->
+                    <VBox styleClass="summary-card card-green" HBox.hgrow="ALWAYS">
+                        <Label text="Total Income" styleClass="card-label"/>
+                        <Label fx:id="lblTotalIncome" text="0.00" styleClass="card-amount"/>
+                        <Label text="All time" styleClass="card-sub"/>
+                    </VBox>
+                    <!-- Expense Card -->
+                    <VBox styleClass="summary-card card-red" HBox.hgrow="ALWAYS">
+                        <Label text="Total Expenses" styleClass="card-label"/>
+                        <Label fx:id="lblTotalExpense" text="0.00" styleClass="card-amount"/>
+                        <Label text="All time" styleClass="card-sub"/>
+                    </VBox>
+                    <!-- Monthly Savings -->
+                    <VBox styleClass="summary-card card-orange" HBox.hgrow="ALWAYS">
+                        <Label text="Monthly Savings" styleClass="card-label"/>
+                        <Label fx:id="lblMonthlySavings" text="0.00" styleClass="card-amount"/>
+                        <Label fx:id="lblSavingsMonth" text="This month" styleClass="card-sub"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Charts Row -->
+                <HBox spacing="20">
+                    <!-- Pie Chart -->
+                    <VBox styleClass="chart-card" HBox.hgrow="ALWAYS">
+                        <Label text="Expense by Category" styleClass="section-title"/>
+                        <PieChart fx:id="pieChart" prefHeight="280" animated="true"/>
+                    </VBox>
+
+                    <!-- Bar Chart -->
+                    <VBox styleClass="chart-card" HBox.hgrow="ALWAYS">
+                        <Label text="Monthly Overview (Last 6 Months)" styleClass="section-title"/>
+                        <BarChart fx:id="barChart" prefHeight="280" animated="true">
+                            <xAxis><CategoryAxis label="Month"/></xAxis>
+                            <yAxis><NumberAxis label="Amount"/></yAxis>
+                        </BarChart>
+                    </VBox>
+                </HBox>
+
+                <!-- Line Chart -->
+                <VBox styleClass="chart-card">
+                    <Label text="Income vs Expense Trend" styleClass="section-title"/>
+                    <LineChart fx:id="lineChart" prefHeight="260" animated="true">
+                        <xAxis><CategoryAxis label="Month"/></xAxis>
+                        <yAxis><NumberAxis label="Amount"/></yAxis>
+                    </LineChart>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

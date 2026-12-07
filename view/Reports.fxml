@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.ReportController"
+            prefWidth="1100" prefHeight="700"
+            styleClass="main-layout">
+
+    <top>
+        <HBox styleClass="top-nav" alignment="CENTER_LEFT" spacing="20">
+            <Label text="💰 Finance Tracker" styleClass="nav-logo"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblWelcome" styleClass="nav-welcome"/>
+            <Button text="Dashboard" styleClass="nav-btn"        onAction="#showDashboard"/>
+            <Button text="Income"    styleClass="nav-btn"        onAction="#showIncome"/>
+            <Button text="Expenses"  styleClass="nav-btn"        onAction="#showExpenses"/>
+            <Button text="Budget"    styleClass="nav-btn"        onAction="#showBudget"/>
+            <Button text="Reports"   styleClass="nav-btn-active" onAction="#showReports"/>
+            <Button text="Profile"   styleClass="nav-btn"        onAction="#showProfile"/>
+            <Button text="Logout"    styleClass="nav-btn-danger" onAction="#handleLogout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="20" style="-fx-padding: 24;">
+
+            <!-- Filter Bar -->
+            <HBox styleClass="chart-card" alignment="CENTER_LEFT" spacing="16">
+                <Label text="Report Type:" styleClass="field-label"/>
+                <ComboBox fx:id="cbReportType" styleClass="form-field" prefWidth="140"/>
+
+                <Label text="From:" styleClass="field-label"/>
+                <DatePicker fx:id="dpFrom" styleClass="form-field" prefWidth="150"/>
+
+                <Label text="To:" styleClass="field-label"/>
+                <DatePicker fx:id="dpTo"   styleClass="form-field" prefWidth="150"/>
+
+                <Button text="Generate Report" styleClass="btn-primary" onAction="#handleGenerate"/>
+                <Button text="Export CSV"      styleClass="btn-secondary" onAction="#handleExportCSV"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblSummary" styleClass="total-label"/>
+            </HBox>
+
+            <!-- Summary Cards -->
+            <HBox spacing="16">
+                <VBox styleClass="summary-card card-green" HBox.hgrow="ALWAYS">
+                    <Label text="Total Income"  styleClass="card-label"/>
+                    <Label fx:id="lblRptIncome" text="0.00" styleClass="card-amount"/>
+                </VBox>
+                <VBox styleClass="summary-card card-red" HBox.hgrow="ALWAYS">
+                    <Label text="Total Expense"  styleClass="card-label"/>
+                    <Label fx:id="lblRptExpense" text="0.00" styleClass="card-amount"/>
+                </VBox>
+                <VBox styleClass="summary-card card-blue" HBox.hgrow="ALWAYS">
+                    <Label text="Net Savings"    styleClass="card-label"/>
+                    <Label fx:id="lblRptSavings" text="0.00" styleClass="card-amount"/>
+                </VBox>
+            </HBox>
+
+            <!-- Report Table -->
+            <TableView fx:id="tableReport" VBox.vgrow="ALWAYS" styleClass="data-table">
+                <columns>
+                    <TableColumn fx:id="colPeriod"   text="Period / Label"  prefWidth="200"/>
+                    <TableColumn fx:id="colIncome"   text="Income"          prefWidth="160"/>
+                    <TableColumn fx:id="colExpense"  text="Expense"         prefWidth="160"/>
+                    <TableColumn fx:id="colSavings"  text="Net Savings"     prefWidth="160"/>
+                </columns>
+                <placeholder><Label text="Select a report type and click Generate."/></placeholder>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.BudgetController"
+            prefWidth="1100" prefHeight="700"
+            styleClass="main-layout">
+
+    <top>
+        <HBox styleClass="top-nav" alignment="CENTER_LEFT" spacing="20">
+            <Label text="💰 Finance Tracker" styleClass="nav-logo"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblWelcome" styleClass="nav-welcome"/>
+            <Button text="Dashboard" styleClass="nav-btn"        onAction="#showDashboard"/>
+            <Button text="Income"    styleClass="nav-btn"        onAction="#showIncome"/>
+            <Button text="Expenses"  styleClass="nav-btn"        onAction="#showExpenses"/>
+            <Button text="Budget"    styleClass="nav-btn-active" onAction="#showBudget"/>
+            <Button text="Reports"   styleClass="nav-btn"        onAction="#showReports"/>
+            <Button text="Profile"   styleClass="nav-btn"        onAction="#showProfile"/>
+            <Button text="Logout"    styleClass="nav-btn-danger" onAction="#handleLogout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="0">
+            <!-- LEFT: Form -->
+            <VBox styleClass="form-side-panel" prefWidth="350" spacing="16">
+                <Label text="Set Budget" styleClass="section-title"/>
+
+                <VBox spacing="6">
+                    <Label text="Category *" styleClass="field-label"/>
+                    <ComboBox fx:id="cbCategory" maxWidth="Infinity" styleClass="form-field"/>
+                </VBox>
+                <VBox spacing="6">
+                    <Label text="Budget Amount *" styleClass="field-label"/>
+                    <TextField fx:id="tfAmount" promptText="0.00" styleClass="form-field"/>
+                </VBox>
+                <HBox spacing="12">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Month *" styleClass="field-label"/>
+                        <ComboBox fx:id="cbMonth" maxWidth="Infinity" styleClass="form-field"/>
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Year *" styleClass="field-label"/>
+                        <ComboBox fx:id="cbYear" maxWidth="Infinity" styleClass="form-field"/>
+                    </VBox>
+                </HBox>
+
+                <Label fx:id="lblFormError" styleClass="error-label" managed="false" visible="false" wrapText="true"/>
+
+                <HBox spacing="12">
+                    <Button fx:id="btnSave" text="Save Budget" styleClass="btn-primary"
+                            HBox.hgrow="ALWAYS" maxWidth="Infinity" onAction="#handleSave"/>
+                    <Button text="Clear" styleClass="btn-secondary" onAction="#handleClear"/>
+                </HBox>
+
+                <!-- Alert section -->
+                <Label text="Budget Alerts" styleClass="section-title"/>
+                <VBox fx:id="alertBox" spacing="8" styleClass="alert-box"/>
+            </VBox>
+
+            <!-- RIGHT: Budget Table -->
+            <VBox HBox.hgrow="ALWAYS" spacing="12" style="-fx-padding: 24;">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label text="Budget Overview" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <ComboBox fx:id="cbFilterMonth" promptText="Month" prefWidth="120" styleClass="form-field"/>
+                    <ComboBox fx:id="cbFilterYear"  promptText="Year"  prefWidth="90"  styleClass="form-field"/>
+                    <Button text="Load" styleClass="btn-primary" onAction="#handleLoad"/>
+                </HBox>
+
+                <TableView fx:id="tableBudget" VBox.vgrow="ALWAYS" styleClass="data-table">
+                    <columns>
+                        <TableColumn fx:id="colCategory"  text="Category"    prefWidth="120"/>
+                        <TableColumn fx:id="colBudget"    text="Budget"      prefWidth="110"/>
+                        <TableColumn fx:id="colSpent"     text="Spent"       prefWidth="110"/>
+                        <TableColumn fx:id="colRemaining" text="Remaining"   prefWidth="110"/>
+                        <TableColumn fx:id="colStatus"    text="Status"      prefWidth="100"/>
+                        <TableColumn fx:id="colAction"    text="Actions"     prefWidth="120"/>
+                    </columns>
+                    <placeholder><Label text="No budgets set for this period."/></placeholder>
+                </TableView>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

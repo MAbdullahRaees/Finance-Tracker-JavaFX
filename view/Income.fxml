@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.IncomeController"
+            prefWidth="1100" prefHeight="700"
+            styleClass="main-layout">
+
+    <!-- TOP NAV (same for all pages) -->
+    <top>
+        <HBox styleClass="top-nav" alignment="CENTER_LEFT" spacing="20">
+            <Label text="💰 Finance Tracker" styleClass="nav-logo"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblWelcome" styleClass="nav-welcome"/>
+            <Button text="Dashboard" styleClass="nav-btn"         onAction="#showDashboard"/>
+            <Button text="Income"    styleClass="nav-btn-active"  onAction="#showIncome"/>
+            <Button text="Expenses"  styleClass="nav-btn"         onAction="#showExpenses"/>
+            <Button text="Budget"    styleClass="nav-btn"         onAction="#showBudget"/>
+            <Button text="Reports"   styleClass="nav-btn"         onAction="#showReports"/>
+            <Button text="Profile"   styleClass="nav-btn"         onAction="#showProfile"/>
+            <Button text="Logout"    styleClass="nav-btn-danger"  onAction="#handleLogout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="0">
+            <!-- LEFT: Form Panel -->
+            <VBox styleClass="form-side-panel" prefWidth="350" spacing="16">
+                <Label text="Add / Edit Income" styleClass="section-title"/>
+
+                <VBox spacing="6">
+                    <Label text="Amount *" styleClass="field-label"/>
+                    <TextField fx:id="tfAmount" promptText="0.00" styleClass="form-field"/>
+                </VBox>
+                <VBox spacing="6">
+                    <Label text="Source *" styleClass="field-label"/>
+                    <TextField fx:id="tfSource" promptText="e.g. Salary, Freelance" styleClass="form-field"/>
+                </VBox>
+                <VBox spacing="6">
+                    <Label text="Date *" styleClass="field-label"/>
+                    <DatePicker fx:id="dpDate" maxWidth="Infinity" styleClass="form-field"/>
+                </VBox>
+                <VBox spacing="6">
+                    <Label text="Description" styleClass="field-label"/>
+                    <TextArea fx:id="taDescription" promptText="Optional notes…"
+                              prefRowCount="3" styleClass="form-field"/>
+                </VBox>
+
+                <Label fx:id="lblFormError" styleClass="error-label" managed="false" visible="false" wrapText="true"/>
+
+                <HBox spacing="12">
+                    <Button fx:id="btnSave" text="Save Income" styleClass="btn-primary"
+                            HBox.hgrow="ALWAYS" maxWidth="Infinity" onAction="#handleSave"/>
+                    <Button text="Clear" styleClass="btn-secondary" onAction="#handleClear"/>
+                </HBox>
+            </VBox>
+
+            <!-- RIGHT: Table Panel -->
+            <VBox HBox.hgrow="ALWAYS" spacing="12" style="-fx-padding: 24;">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label text="Income Records" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="tfSearch" promptText="🔍 Search…" prefWidth="200" styleClass="form-field"/>
+                    <Label fx:id="lblTotalIncome" styleClass="total-label"/>
+                </HBox>
+
+                <TableView fx:id="tableIncome" VBox.vgrow="ALWAYS" styleClass="data-table">
+                    <columns>
+                        <TableColumn fx:id="colId"     text="ID"          prefWidth="60"/>
+                        <TableColumn fx:id="colAmount" text="Amount"      prefWidth="120"/>
+                        <TableColumn fx:id="colSource" text="Source"      prefWidth="180"/>
+                        <TableColumn fx:id="colDate"   text="Date"        prefWidth="120"/>
+                        <TableColumn fx:id="colDesc"   text="Description" prefWidth="200"/>
+                        <TableColumn fx:id="colAction" text="Actions"     prefWidth="120"/>
+                    </columns>
+                    <placeholder><Label text="No income records found."/></placeholder>
+                </TableView>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>
