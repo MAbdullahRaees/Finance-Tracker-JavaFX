@@ -34,7 +34,8 @@ A desktop personal finance management application built with **Java**, **JavaFX*
 ## 📸 Screenshots
 
 ### Login
-<img width="957" height="437" alt="Login Screen" src="https://github.com/user-attachments/assets/1969a95c-23d3-482a-9676-4ccc14f522da" />
+<img width="761" height="471" alt="image" src="https://github.com/user-attachments/assets/745155e8-2565-4f75-a676-9e43898c09e7" />
+
 
 ### Dashboard
 <img width="959" height="485" alt="image" src="https://github.com/user-attachments/assets/5489b82f-2764-4a5e-a1c6-a571ae768eae" />
