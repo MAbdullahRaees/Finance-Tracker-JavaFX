@@ -40,19 +40,24 @@ A desktop personal finance management application built with **Java**, **JavaFX*
 <img width="959" height="471" alt="Dashboard" src="https://github.com/user-attachments/assets/429623f2-d541-4c37-a659-72cf31bd0824" />
 
 ### Income
-<img width="959" height="506" alt="Income Page" src="https://github.com/user-attachments/assets/70b82c46-e686-4ddb-a6c4-6c05e3d1406a" />
+<img width="959" height="491" alt="image" src="https://github.com/user-attachments/assets/d29139f3-1163-4a21-b855-dc1d07994cf3" />
+
 
 ### Expense
-<img width="959" height="482" alt="Expense Page" src="https://github.com/user-attachments/assets/aa7f43ca-5a45-4f64-8430-b59d27e82379" />
+<img width="959" height="508" alt="image" src="https://github.com/user-attachments/assets/f1d8e283-f3f1-41de-9dcd-8bcca1303155" />
+
 
 ### Budget
-<img width="959" height="481" alt="Budget Page" src="https://github.com/user-attachments/assets/7a021ebc-3ea5-448c-854b-0d5543292983" />
+<img width="959" height="500" alt="image" src="https://github.com/user-attachments/assets/6538cade-9b10-4a68-bd12-58ad6bdb9576" />
 
 ### Report
-<img width="958" height="491" alt="Report Page" src="https://github.com/user-attachments/assets/b09aaf27-d1c8-45b3-bad3-a3c8d9b81358" />
+
+<img width="959" height="470" alt="image" src="https://github.com/user-attachments/assets/f0c26798-879d-4fdf-a8ea-a7b90de82c9f" />
+
 
 ### Profile
-<img width="955" height="506" alt="Profile Page" src="https://github.com/user-attachments/assets/72055c72-87a3-4198-b87f-5a539fe60758" />
+<img width="959" height="506" alt="image" src="https://github.com/user-attachments/assets/7e12af01-d788-420a-a22f-65190d7869ee" />
+
 
 
 
